@@ -335,7 +335,7 @@ yum install -y network-scripts
 <% end -%>
 
 <% if puppet_enabled %>
-<% if host_param_true?('enable-puppetlabs-repo') || host_param_true?('enable-official-puppet8-repo') || host_param_true?('enable-official-puppet7-repo') || host_param_true?('enable-puppetlabs-puppet6-repo')|| host_param_true?('enable-puppetlabs-puppet5-repo') -%>
+<% if host_param_true?('enable-openvox7-repo') || host_param_true?('enable-openvox8-repo') || host_param_true?('enable-official-puppet7-repo') || host_param_true?('enable-puppetlabs-puppet6-repo') -%>
 <%= snippet 'norcams-puppetlabs_repo' %>
 <% end -%>
 <%= snippet 'norcams-puppet_setup' %>
