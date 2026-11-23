@@ -40,23 +40,27 @@ end
 # Select repo to use
 if host_param_true?('enable-openvox7-repo')
   repo_name = 'openvox7'
+  repo_gpgkey = 'GPG-KEY-openvox.pub'
 elsif host_param_true?('enable-openvox8-repo')
   repo_name = 'openvox8'
+  repo_gpgkey = 'GPG-KEY-openvox.pub'
 elsif host_param_true?('enable-official-puppet7-repo')
   repo_name = 'puppetlabs7'
+  repo_gpgkey = 'RPM-GPG-KEY-puppet-20250406'
 elsif host_param_true?('enable-puppetlabs-puppet6-repo')
   repo_name = 'puppetlabs6'
+  repo_gpgkey = 'RPM-GPG-KEY-puppet-20250406'
 end
 -%>
 <% if repo_name -%>
 <% if os_family == 'Redhat' || os_name == 'SLES' -%>
 <% if host_param_true?('enable-norcams-repo') -%>
-rpm --import https://download.iaas.uio.no/nrec/<%= repo_env %>/el<%= os_major %>/<%= repo_name %>/RPM-GPG-KEY-puppet-20250406
+rpm --import https://download.iaas.uio.no/nrec/<%= repo_env %>/el<%= os_major %>/<%= repo_name %>/<%= repo_gpgkey %>
 cat > /etc/yum.repos.d/puppetlabs.repo << EOF
 [puppetlabs]
 name=Puppetlabs Yum Repo
 baseurl=https://download.iaas.uio.no/nrec/<%= repo_env %>/el<%= os_major %>/<%= repo_name %>
-gpgkey=https://download.iaas.uio.no/nrec/<%= repo_env %>/el<%= os_major %>/<%= repo_name %>/RPM-GPG-KEY-puppet-20250406
+gpgkey=https://download.iaas.uio.no/nrec/<%= repo_env %>/el<%= os_major %>/<%= repo_name %>/<%= repo_gpgkey %>
 enabled=1
 gpgcheck=0
 EOF
