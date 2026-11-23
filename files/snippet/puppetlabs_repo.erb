@@ -37,16 +37,17 @@ elsif os_family == 'Windows'
   repo_os = 'windows'
 end
 
-if host_param_true?('enable-puppetlabs-repo')
-  repo_name = 'puppetlabs-PC1'
+# Select repo to use
+if host_param_true?('enable-openvox7-repo')
+  repo_name = 'openvox7'
+elsif host_param_true?('enable-openvox8-repo')
+  repo_name = 'openvox8'
 elsif host_param_true?('enable-official-puppet8-repo')
   repo_name = 'puppetlabs8'
 elsif host_param_true?('enable-official-puppet7-repo')
   repo_name = 'puppetlabs7'
 elsif host_param_true?('enable-puppetlabs-puppet6-repo')
   repo_name = 'puppetlabs6'
-elsif host_param_true?('enable-puppetlabs-puppet5-repo')
-  repo_name = 'puppetlabs5'
 end
 -%>
 <% if repo_name -%>
