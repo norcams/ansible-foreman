@@ -9,7 +9,7 @@ foreman_compute_profiles:
   - name: small
     vm_attrs:
       cpus:   '1'
-      memory: '3407872000' # 3250 MB for el9.7
+      memory: '3774873600' # 3600 MB for el9.9
       cpu_mode: 'host-passthrough'
       interfaces_attributes:
         '0':
